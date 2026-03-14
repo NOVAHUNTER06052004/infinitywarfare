@@ -5,7 +5,8 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
       
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -15,9 +16,12 @@ jobs:
       - name: Install Nuitka and Dependencies
         run: |
           pip install nuitka zstandard
+          # If your script needs other libraries (like requests), add them here:
+          # pip install requests
           
       - name: Compile to EXE
-        run: python -m nuitka --onefile --windows-disable-console infinitywarfare.py
+        run: |
+          python -m nuitka --onefile --windows-disable-console --assume-yes-for-downloads --plugin-enable=pylint-warnings infinitywarfare.py
         
       - name: Upload Result
         uses: actions/upload-artifact@v4
